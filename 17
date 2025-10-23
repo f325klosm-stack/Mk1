@@ -1,1 +1,48 @@
+import java.util.Random;
 
+public class Main {
+    public static void main(String[] args) {
+        Random random = new Random();
+        int rows = 4;
+        int cols = 5;
+
+        // Створення та заповнення масиву випадковими числами
+        int[][] array = new int[rows][cols];
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                array[i][j] = random.nextInt(100); // числа від 0 до 99
+            }
+        }
+
+        // Знаходження найменшого елемента
+        int minElement = findMinElement(array);
+
+        // Виведення результату
+        System.out.println("Двовимірний масив (" + rows + "x" + cols + "):");
+        printArray(array);
+        System.out.println("Найменший елемент масиву: " + minElement);
+    }
+
+    public static int findMinElement(int[][] array) {
+        int min = array[0][0];
+
+        for (int i = 0; i < array.length; i++) {
+            for (int j = 0; j < array[i].length; j++) {
+                if (array[i][j] < min) {
+                    min = array[i][j];
+                }
+            }
+        }
+
+        return min;
+    }
+
+    public static void printArray(int[][] array) {
+        for (int i = 0; i < array.length; i++) {
+            for (int j = 0; j < array[i].length; j++) {
+                System.out.printf("%3d ", array[i][j]);
+            }
+            System.out.println();
+        }
+    }
+}
