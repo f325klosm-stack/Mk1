@@ -1,1 +1,71 @@
+import java.util.Scanner;
+
+    // Інтерфейс для геометричних тіл
+    interface Solid {
+        double GetVolume();
+    }
+
+    // Клас для куба
+    class Cube implements Solid {
+        private double A; // довжина ребра куба
+
+        public Cube(double a) {
+            this.A = a;
+        }
+
+        @Override
+        public double GetVolume() {
+            return A * A * A; // Об'єм куба: A³
+        }
+    }
+
+    // Клас для прямокутного паралелепіпеда
+    class RectSolid implements Solid {
+        private double D; // довжина основи
+        private double C; // ширина основи  
+        private double H; // висота
+
+        public RectSolid(double d, double c, double h) {
+            this.D = d;
+            this.C = c;
+            this.H = h;
+        }
+
+        @Override
+        public double GetVolume() {
+            return D * C * H; // Об'єм паралелепіпеда: довжина × ширина × висота
+        }
+    }
+
+    // Головний клас програми
+    public class Main {
+        public static void main(String[] args) {
+            Scanner scanner = new Scanner(System.in);
+
+            // Введення даних для куба
+            System.out.print("Введіть довжину ребра куба: ");
+            double cubeEdge = scanner.nextDouble();
+
+            // Введення даних для прямокутного паралелепіпеда
+            System.out.print("Введіть довжину основи прямокутного паралелепіпеда: ");
+            double rectLength = scanner.nextDouble();
+
+            System.out.print("Введіть ширину основи прямокутного паралелепіпеда: ");
+            double rectWidth = scanner.nextDouble();
+
+            System.out.print("Введіть висоту прямокутного паралелепіпеда: ");
+            double rectHeight = scanner.nextDouble();
+
+            // Створення об'єктів через інтерфейс Solid (поліморфізм)
+            Solid cube = new Cube(cubeEdge);
+            Solid rectSolid = new RectSolid(rectLength, rectWidth, rectHeight);
+
+            // Виведення результатів
+            System.out.println("\nРезультати обчислень:");
+            System.out.printf("Об'єм куба: %.2f\n", cube.GetVolume());
+            System.out.printf("Об'єм прямокутного паралелепіпеда: %.2f\n", rectSolid.GetVolume());
+
+            scanner.close();
+        }
+    }
 
